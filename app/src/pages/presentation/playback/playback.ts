@@ -7,6 +7,8 @@ import type { Caption, Point, SlideCues, SlidePoints } from './points'
 import { speech } from './speech'
 import type { PlaybackSwitches } from './switches'
 import { useFilmWait } from './useFilmWait'
+import { useScreenAwake } from './useScreenAwake'
+import { useVoiceAfterWake } from './useVoiceAfterWake'
 import { useVoiceOnFirstPress } from './useVoiceOnFirstPress'
 
 export type Playback = SlidePoints &
@@ -113,6 +115,8 @@ export function usePlaybackState({ slide, point, slideId, points, atEnd, next, g
   }, [running, pace, pointRun.captionsApplied])
 
   useVoiceOnFirstPress(voice && running, readAgain)
+  useVoiceAfterWake(voice && running, readAgain)
+  useScreenAwake(playing)
 
   useEffect(() => () => speech()?.cancel(), [])
 
