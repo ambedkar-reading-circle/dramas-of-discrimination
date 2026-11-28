@@ -17,14 +17,14 @@ try {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.addInitScript(() => {
-    const log = { requests: 0, releases: 0, spoken: [], cancels: 0, resumes: 0, held: null }
+    const log = { requests: 0, releases: 0, spoken: [], cancels: 0, resumes: 0, held: null, sentinels: [], slow: false, grants: [] }
     window.__sleep = log
     let visibility = 'visible'
     Object.defineProperty(document, 'visibilityState', { get: () => visibility })
     Object.defineProperty(document, 'hidden', { get: () => visibility !== 'visible' })
     window.__setVisibility = (next) => {
       visibility = next
-      if (next === 'hidden' && log.held) log.held.released = true
+      if (next === 'hidden' && log.held && !log.slow) log.held.released = true
       document.dispatchEvent(new Event('visibilitychange'))
     }
     Object.defineProperty(navigator, 'wakeLock', {
@@ -39,6 +39,8 @@ try {
             },
           }
           log.held = sentinel
+          log.sentinels.push(sentinel)
+          if (log.slow) await new Promise((grant) => log.grants.push(grant))
           return sentinel
         },
       },
@@ -81,6 +83,19 @@ try {
   state = await log()
   assert.equal(state.spoken.length, spokenPaused, 'waking while paused stays quiet')
   assert.equal(state.requests, 2, 'waking while paused does not keep the screen awake')
+
+  await page.evaluate(() => {
+    window.__sleep.slow = true
+  })
+  await page.getByRole('button', { name: 'Play the deck with captions' }).click()
+  await page.waitForFunction(() => window.__sleep.grants.length === 1)
+  await page.evaluate(() => window.__setVisibility('hidden'))
+  await page.evaluate(() => window.__setVisibility('visible'))
+  await page.waitForFunction(() => window.__sleep.grants.length === 2)
+  await page.evaluate(() => window.__sleep.grants.forEach((grant) => grant()))
+  await page.getByRole('button', { name: 'Pause' }).click()
+  await page.waitForTimeout(300)
+  assert.equal(await page.evaluate(() => window.__sleep.sentinels.slice(2).filter((s) => !s.released).length), 0, 'overlapping grants leave no lock behind')
 
   assert.deepEqual(errors, [])
   console.log('deck sleep: ok')

@@ -10,7 +10,7 @@ export function useScreenAwake(awake: boolean) {
       if (stopped || document.visibilityState !== 'visible' || (lock && !lock.released)) return
       wakeLock.request('screen').then(
         (granted) => {
-          if (stopped) void granted.release()
+          if (stopped || (lock && !lock.released)) void granted.release()
           else lock = granted
         },
         () => {},
