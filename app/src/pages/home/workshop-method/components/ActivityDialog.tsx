@@ -154,7 +154,7 @@ function showModeless(element: HTMLDialogElement) {
   if (!element.parentElement?.contains(from)) refocus(from)
   const reopenAboveFullscreen = () => {
     if (!isPopoverOpen(element)) return
-    const focused = element.contains(document.activeElement) ? document.activeElement : null
+    const focused = document.activeElement
     element.hidePopover()
     element.showPopover()
     refocus(focused)
