@@ -152,7 +152,16 @@ function showModeless(element: HTMLDialogElement) {
   const from = document.activeElement
   if (!element.matches(':popover-open')) element.showPopover()
   if (from instanceof HTMLElement && !element.parentElement?.contains(from)) from.focus({ preventScroll: true })
+  const raise = () => {
+    if (!element.matches(':popover-open')) return
+    const focused = element.contains(document.activeElement) ? document.activeElement : null
+    element.hidePopover()
+    element.showPopover()
+    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true })
+  }
+  document.addEventListener('fullscreenchange', raise)
   return () => {
+    document.removeEventListener('fullscreenchange', raise)
     const hadFocus = element.contains(document.activeElement)
     if (element.matches(':popover-open')) element.hidePopover()
     if (hadFocus && from instanceof HTMLElement && from.isConnected) from.focus({ preventScroll: true })
