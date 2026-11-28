@@ -150,11 +150,26 @@ export function ActivityDialog({ activities, active, shown, onShow, onSelect, on
 
 function showModeless(element: HTMLDialogElement) {
   const from = document.activeElement
-  if (!element.matches(':popover-open')) element.showPopover()
-  if (from instanceof HTMLElement && !element.parentElement?.contains(from)) from.focus({ preventScroll: true })
-  return () => {
-    const hadFocus = element.contains(document.activeElement)
-    if (element.matches(':popover-open')) element.hidePopover()
-    if (hadFocus && from instanceof HTMLElement && from.isConnected) from.focus({ preventScroll: true })
+  if (!isPopoverOpen(element)) element.showPopover()
+  if (!element.parentElement?.contains(from)) refocus(from)
+  const reopenAboveFullscreen = () => {
+    if (!isPopoverOpen(element)) return
+    const focused = document.activeElement
+    element.hidePopover()
+    element.showPopover()
+    refocus(focused)
   }
+  document.addEventListener('fullscreenchange', reopenAboveFullscreen)
+  return () => {
+    document.removeEventListener('fullscreenchange', reopenAboveFullscreen)
+    const hadFocus = element.contains(document.activeElement)
+    if (isPopoverOpen(element)) element.hidePopover()
+    if (hadFocus && from?.isConnected) refocus(from)
+  }
+}
+
+const isPopoverOpen = (element: HTMLElement) => element.matches(':popover-open')
+
+function refocus(target: Element | null) {
+  if (target instanceof HTMLElement) target.focus({ preventScroll: true })
 }
