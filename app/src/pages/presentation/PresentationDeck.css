@@ -557,7 +557,9 @@
   }
 
   .slide-nav-controls .mark-button,
-  .slide-nav-controls .slide-index-chip {
+  .slide-nav-controls .slide-index-chip,
+  .deck-start .mark-button,
+  .deck-start-go {
     transition:
       background-color 120ms ease,
       color 120ms ease,
@@ -565,6 +567,7 @@
   }
 
   .slide-nav-controls .mark-button:not([aria-disabled='true'], .slide-play, [aria-pressed='true']):hover,
+  .deck-start .mark-button:not([aria-disabled='true'], [aria-pressed='true']):hover,
   .slide-nav-controls .slide-index-chip:not(.slide-index-gap, [aria-current='true']):hover {
     background: var(--hl-bg);
     color: var(--hl-text);
@@ -572,6 +575,8 @@
 
   .slide-nav-controls .slide-play:not([aria-disabled='true']):hover,
   .slide-nav-controls .mark-button[aria-pressed='true']:not([aria-disabled='true']):hover,
+  .deck-start .mark-button[aria-pressed='true']:not([aria-disabled='true']):hover,
+  .deck-start-sheet > .deck-start-go:hover,
   .slide-nav-controls .slide-index-chip[aria-current='true']:hover {
     background: var(--bg-base);
     color: var(--sea-ink);

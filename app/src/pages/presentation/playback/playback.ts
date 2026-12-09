@@ -29,8 +29,11 @@ export type Playback = SlidePoints &
   toggle: () => void
   setVoice: (on: boolean) => void
   setCaptions: (on: boolean) => void
+  start: (choice: StartChoice) => void
   resolveWait: () => void
 }>
+
+export type StartChoice = PlaybackSwitches & Readonly<{ captions: boolean }>
 
 export const PlaybackContext = createContext<Playback | null>(null)
 
@@ -46,11 +49,13 @@ type PlaybackInput = Readonly<{
   atEnd: boolean
   next: () => void
   goTo: (slide: number, point?: number) => void
+  awaitingStart: boolean
 }>
 
-export function usePlaybackState({ slide, point, slideId, points, atEnd, next, goTo }: PlaybackInput, initialSwitches: PlaybackSwitches): Playback {
-  const [playing, setPlaying] = useState(initialSwitches.play)
-  const [narrating, setNarrating] = useState(!initialSwitches.play)
+export function usePlaybackState({ slide, point, slideId, points, atEnd, next, goTo, awaitingStart }: PlaybackInput, initialSwitches: PlaybackSwitches): Playback {
+  const opening = awaitingStart ? { playing: false, narrating: false } : { playing: initialSwitches.play, narrating: !initialSwitches.play }
+  const [playing, setPlaying] = useState(opening.playing)
+  const [narrating, setNarrating] = useState(opening.narrating)
   const [voice, setVoiceState] = useState(initialSwitches.voice)
   const [captions, setCaptions] = useState(true)
   const [pointRun, setPointRun] = useState({ slide, point, caption: 0, captionsApplied: 1, cuesApplied: 1 })
@@ -104,8 +109,21 @@ export function usePlaybackState({ slide, point, slideId, points, atEnd, next, g
     [playing, replay, readAgain],
   )
 
+  const start = useCallback(
+    (choice: StartChoice) => {
+      setCaptions(choice.captions)
+      setVoiceState(choice.voice)
+      if (choice.play) play()
+      else {
+        setNarrating(true)
+        readAgain()
+      }
+    },
+    [play, readAgain],
+  )
+
   const pace = useMemo(() => paceOf(caption, current, voice), [caption, current, voice])
-  const running = playing || narrating
+  const running = !awaitingStart && (playing || narrating)
 
   const latestAdvance = useLatest(advance)
 
@@ -116,7 +134,7 @@ export function usePlaybackState({ slide, point, slideId, points, atEnd, next, g
 
   useVoiceOnFirstPress(voice && running, readAgain)
   useVoiceAfterWake(voice && running, readAgain)
-  useScreenAwake(playing)
+  useScreenAwake(running && playing)
 
   useEffect(() => () => speech()?.cancel(), [])
 
@@ -127,7 +145,7 @@ export function usePlaybackState({ slide, point, slideId, points, atEnd, next, g
 
   const runningMs = running ? knownMs(pace) : null
   return useMemo(
-    () => ({ playing, narrating, voice, captions, points, point, current, goToPoint, captionIndex, caption, pace, runningMs, captionsApplied: pointRun.captionsApplied, slideCues, play, pause, toggle, setVoice, setCaptions, resolveWait }),
-    [playing, narrating, voice, captions, points, point, current, goToPoint, captionIndex, caption, pace, runningMs, pointRun.captionsApplied, slideCues, play, pause, toggle, setVoice, setCaptions, resolveWait],
+    () => ({ playing, narrating, voice, captions, points, point, current, goToPoint, captionIndex, caption, pace, runningMs, captionsApplied: pointRun.captionsApplied, slideCues, play, pause, toggle, setVoice, setCaptions, start, resolveWait }),
+    [playing, narrating, voice, captions, points, point, current, goToPoint, captionIndex, caption, pace, runningMs, pointRun.captionsApplied, slideCues, play, pause, toggle, setVoice, setCaptions, start, resolveWait],
   )
 }

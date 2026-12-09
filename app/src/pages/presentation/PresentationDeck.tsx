@@ -1,12 +1,15 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { slides } from './slides'
-import MarkButton, { Mark } from '#/components/MarkButton'
+import MarkButton from '#/components/MarkButton'
 import { useFullscreen } from './hooks/useFullscreen'
 import { deckPoints, usePresentationDeck } from './hooks/usePresentationDeck'
 import SlideNav from './components/SlideNav'
 import SlideStage from './components/SlideStage'
+import StartDialog from './components/StartDialog'
+import { ExitFullscreenMark, FullscreenMark } from './components/marks'
 import { controlSelector, plainKey, pressedOn } from './keyTargets'
 import { PlaybackContext, usePlaybackState } from './playback/playback'
+import type { StartChoice } from './playback/playback'
 import { slideLabel } from './slideLabel'
 import './PresentationDeck.css'
 import { twoDigit } from '#/lib/format'
@@ -16,14 +19,25 @@ export default function PresentationDeck() {
   const position = usePresentationDeck()
   const { slide, point, total, goTo, onDeckKeyDown, stageSwipeHandlers, initialSwitches, rememberPlayback } = position
   const current = slides[slide - 1]
-  const playback = usePlaybackState({ slide, point, slideId: current.id, points: deckPoints[slide - 1], atEnd: position.atEnd, next: position.next, goTo }, initialSwitches)
-  useEffect(() => rememberPlayback({ play: playback.playing, voice: playback.voice }), [rememberPlayback, playback.playing, playback.voice])
+  // Runs once per mount: a fresh arrival asks first; moving within the deck only changes the search, so it never asks again.
+  const [awaitingStart, setAwaitingStart] = useState(() => initialSwitches.play || initialSwitches.voice)
+  const playback = usePlaybackState({ slide, point, slideId: current.id, points: deckPoints[slide - 1], atEnd: position.atEnd, next: position.next, goTo, awaitingStart }, initialSwitches)
+  useEffect(() => {
+    if (!awaitingStart) rememberPlayback({ play: playback.playing, voice: playback.voice })
+  }, [awaitingStart, rememberPlayback, playback.playing, playback.voice])
   const deck = useRef<HTMLElement>(null)
 
   const notebook = useCallback(() => deck.current?.closest<HTMLElement>('.notebook-surface') ?? null, [])
   const { fullscreen, toggle: toggleFullscreen } = useFullscreen(notebook)
 
+  const start = (choice: StartChoice, wantsFullscreen: boolean) => {
+    setAwaitingStart(false)
+    playback.start(choice)
+    if (wantsFullscreen && !fullscreen) toggleFullscreen()
+  }
+
   const onKeyDown = useLatest((event: KeyboardEvent) => {
+    if (awaitingStart) return
     if (event.key === ' ' && plainKey(event) && !pressedOn(event, controlSelector)) {
       event.preventDefault()
       if (!event.repeat) playback.toggle()
@@ -58,26 +72,12 @@ export default function PresentationDeck() {
 
       <SlideNav slides={slides} deck={position} onSelect={goTo} tools={<MarkButton label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} pressed={fullscreen} onClick={toggleFullscreen} mark={fullscreen ? <ExitFullscreenMark /> : <FullscreenMark />} />} />
 
+      {awaitingStart && <StartDialog switches={initialSwitches} onStart={start} />}
+
       <p className="slide-sr" aria-live="polite">
         {slideLabel(slide, current.heading, ` of ${total}`)}
       </p>
     </section>
     </PlaybackContext>
-  )
-}
-
-function FullscreenMark() {
-  return (
-    <Mark>
-      <path d="M6 2.5H2.5V6M10 2.5h3.5V6M13.5 10v3.5H10M2.5 10v3.5H6" />
-    </Mark>
-  )
-}
-
-function ExitFullscreenMark() {
-  return (
-    <Mark>
-      <path d="M6 2.5v3.5H2.5M10 2.5v3.5h3.5M13.5 10H10v3.5M2.5 10H6v3.5" />
-    </Mark>
   )
 }

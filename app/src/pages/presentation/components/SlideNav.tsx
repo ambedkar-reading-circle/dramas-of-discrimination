@@ -4,12 +4,13 @@ import type { Slide } from '../types'
 import type { DeckPosition } from '../hooks/usePresentationDeck'
 import { motion } from 'motion/react'
 import type { Transition } from 'motion/react'
-import MarkButton, { Mark, MarkGlyph } from '#/components/MarkButton'
+import MarkButton, { MarkGlyph } from '#/components/MarkButton'
 import { revealKeep } from '#/components/Reveal'
 import { bindHeightVariable } from '#/lib/observe-resize'
 import { usePlayback } from '../playback/playback'
 import { canSpeak } from '../playback/speech'
 import Captions from './Captions'
+import { CaptionsMark, PauseMark, PlayMark, VoiceMark } from './marks'
 import { slideLabel } from '../slideLabel'
 import PageStrip, { PageChip } from './PageStrip'
 import type { CurrentPage } from './PageStrip'
@@ -118,38 +119,4 @@ function DeckProgress({ slide, point, total }: { slide: number; point: number; t
 
 function runTransition(runningMs: number | null): Transition {
   return runningMs !== null ? { duration: runningMs / 1000, ease: 'linear' } : { duration: 0.2 }
-}
-
-function PlayMark() {
-  return (
-    <Mark>
-      <path d="M5 3.25v9.5L12.5 8z" />
-    </Mark>
-  )
-}
-
-function PauseMark() {
-  return (
-    <Mark>
-      <path d="M5.5 3.5v9M10.5 3.5v9" />
-    </Mark>
-  )
-}
-
-function CaptionsMark() {
-  return (
-    <Mark>
-      <rect x="1.75" y="3.5" width="12.5" height="9" rx="1" />
-      <path d="M7 6.75a1.75 1.75 0 1 0 0 2.5M11.5 6.75a1.75 1.75 0 1 0 0 2.5" />
-    </Mark>
-  )
-}
-
-function VoiceMark({ on }: { on: boolean }) {
-  return (
-    <Mark>
-      <path d="M2.5 6v4h2.5l3.5 3V3L5 6z" />
-      {on ? <path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.75 3.75a6 6 0 0 1 0 8.5" /> : <path d="m11 6 3 4M14 6l-3 4" />}
-    </Mark>
-  )
 }

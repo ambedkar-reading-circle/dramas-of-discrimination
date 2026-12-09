@@ -30,7 +30,7 @@ try {
     return at()
   }
   const open = async (slide) => {
-    await page.goto(`${base}/approach?slide=${slide}&point=1&play=false`)
+    await page.goto(`${base}/approach?slide=${slide}&point=1&play=false&voice=false`)
     await page.locator('.slide-stage').waitFor()
     await page.waitForTimeout(300)
   }

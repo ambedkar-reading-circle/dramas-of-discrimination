@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import '../ActivityOverlays.css'
 import { twoDigit } from '#/lib/format'
 import { useLatest } from '#/lib/use-latest'
+import { useModalDialog } from '#/lib/use-modal-dialog'
 import type { WorkshopActivity } from '../content/workshopActivities'
 import { ActivityDrawing } from '../content/activityDrawings'
 import { resolveOverlay } from '../content/sheetOverlay'
@@ -33,14 +34,11 @@ export function ActivityDialog({ activities, active, shown, onShow, onSelect, on
   const overlayContent = activity ? resolveOverlay(activity, shown) : null
   const overlayOpen = overlayContent !== null
 
+  useModalDialog(dialog, open && !modeless)
   useEffect(() => {
     const element = dialog.current
-    if (!element || !open) return
-    if (modeless) return showModeless(element)
-    if (!element.open) element.showModal()
-    return () => {
-      if (element.open) element.close()
-    }
+    if (!element || !open || !modeless) return
+    return showModeless(element)
   }, [open, modeless])
 
   const dismiss = useLatest(() => (overlayOpen ? overlay.close() : onClose()))

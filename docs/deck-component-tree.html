@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Approach Deck Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column on ruled notebook paper; the tree and flow sit in margin-free panels. */
+:root {
+  --paper: #fbfaf6;
+  --ink: #1f2430;
+  --muted: #5d6474;
+  --rule: #dfe3ec;
+  --margin: #d9534f;
+  --accent: #2f5fb3;
+  --panel: #f1f3f8;
+  --hook: #7a4fb0;
+  --ctx: #2e7d5b;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Source Sans 3", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171a21; --ink: #e6e8ee; --muted: #a2a9b8; --rule: #2a303c; --margin: #e57373;
+    --accent: #8fb3ff; --panel: #1f2430; --hook: #c3a3f0; --ctx: #7fd1a8; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #171a21; --ink: #e6e8ee; --muted: #a2a9b8; --rule: #2a303c; --margin: #e57373;
+  --accent: #8fb3ff; --panel: #1f2430; --hook: #c3a3f0; --ctx: #7fd1a8; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+  padding-block: 48px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 760px; margin: 0 auto; display: grid; gap: 40px; }
+header { border-left: 2px solid var(--margin); padding-left: 20px; display: grid; gap: 8px; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h1 { font: 650 clamp(32px, 6vw, 48px)/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 650 26px/1.2 var(--display); margin: 0 0 12px; text-wrap: balance; }
+h3 { font: 600 17px/1.3 var(--body); margin: 20px 0 6px; }
+p { margin: 0 0 12px; max-width: 65ch; }
+code { font: 14px/1.4 var(--mono); background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+section { display: grid; gap: 4px; }
+.panel { background: var(--panel); border-radius: 10px; padding: 18px 20px; overflow-x: auto; }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { padding-left: 20px; border-left: 1px dashed var(--muted); margin-left: 6px; }
+.tree li { padding: 3px 0 3px 12px; position: relative; font: 14px/1.5 var(--mono); white-space: nowrap; }
+.tree li::before { content: ""; position: absolute; left: 0; top: 14px; width: 9px; border-top: 1px dashed var(--muted); }
+.tree > li::before { display: none; }
+.tree .note { font-family: var(--body); color: var(--muted); font-size: 13px; margin-left: 8px; white-space: normal; }
+.tag { font: 600 11px/1 var(--mono); padding: 3px 6px; border-radius: 4px; margin-left: 6px; vertical-align: 1px; }
+.tag.hook { color: var(--hook); border: 1px solid var(--hook); }
+.tag.ctx { color: var(--ctx); border: 1px solid var(--ctx); }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); margin-top: 12px; }
+ol.flow { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+ol.flow li { padding-left: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--rule); }
+th { font: 600 12px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td:first-child { white-space: nowrap; }
+details { background: var(--panel); border-radius: 10px; padding: 12px 18px; }
+details + details { margin-top: 10px; }
+summary { cursor: pointer; font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+details p { margin-top: 10px; }
+.mermaid { background: var(--panel); border-radius: 10px; padding: 16px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">/approach · feat/deck-self-facilitation</p>
+    <h1>Approach Deck Field Guide</h1>
+    <p>How the self-facilitated deck is put together, where state lives, and where to make the changes you are most likely to need. The code no longer carries comments, so this page is the map.</p>
+  </header>
+
+  <section>
+    <h2>The component tree</h2>
+    <p>Files are relative to <code>app/src/pages/presentation/</code> unless they start with <code>#/</code> (that is <code>app/src/</code>).</p>
+    <div class="panel">
+      <ul class="tree">
+        <li>routes/approach.tsx <span class="note">validates <code>?slide ?point ?play ?voice</code></span>
+          <ul>
+            <li>NotebookSurface <span class="note">#/components</span>
+              <ul>
+                <li>PresentationDeck.tsx
+                  <ul>
+                    <li>usePresentationDeck <span class="tag hook">hook</span> <span class="note">URL position: slide, point, goTo, next, prev</span>
+                      <ul>
+                        <li>useDeckKeys <span class="tag hook">hook</span> <span class="note">arrows, PageUp/Down, Home, End</span></li>
+                        <li>useSwipe <span class="tag hook">hook</span> <span class="note">touch swipe on the stage</span></li>
+                      </ul>
+                    </li>
+                    <li>usePlaybackState <span class="tag hook">hook</span> <span class="note">playback/playback.ts: playing, narrating, voice, captions</span>
+                      <ul>
+                        <li>useFilmWait <span class="tag hook">hook</span> <span class="note">holds slide 02 until the film ends</span></li>
+                        <li>useVoiceOnFirstPress <span class="tag hook">hook</span> <span class="note">re-reads the caption once speech is allowed</span></li>
+                        <li>runPace / paceOf <span class="note">playback/pace.ts, timers from #/lib/timers</span></li>
+                      </ul>
+                    </li>
+                    <li>useFullscreen <span class="tag hook">hook</span></li>
+                    <li>PlaybackContext <span class="tag ctx">context</span>
+                      <ul>
+                        <li>SlideStage.tsx
+                          <ul>
+                            <li>CueScope <span class="tag ctx">context</span> <span class="note">playback/targets.tsx: hands the current Point's cues to one slide</span>
+                              <ul>
+                                <li>01 TitleSlideBody</li>
+                                <li>02 film slide <span class="note">TabletVideoFrame + useFilmCue</span></li>
+                                <li>03 CircleBoard</li>
+                                <li>04 MissionBoard</li>
+                                <li>05 MethodEmbed <span class="note">reuses #/pages/home/workshop-method</span></li>
+                                <li>06 FacilitationGuideMockup <span class="note">GuideFrame, GuideJourney</span></li>
+                                <li>07 ModesMockup <span class="note">useCuedMode, ModeBar</span></li>
+                                <li>08 ManifestoMockup <span class="note">useCuedMode, ModeBar</span></li>
+                                <li>09 PortalMockup</li>
+                                <li>10 ClosingSlideBody</li>
+                              </ul>
+                            </li>
+                          </ul>
+                        </li>
+                        <li>SlideNav.tsx <span class="note">the player bar; bindHeightVariable sets --player-height</span>
+                          <ul>
+                            <li>DeckProgress, CaptionTime</li>
+                            <li>Captions.tsx</li>
+                            <li>PageStrip.tsx → PageChip</li>
+                            <li>MarkButton × play, voice, captions, fullscreen</li>
+                          </ul>
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <div class="legend"><span><span class="tag hook">hook</span> logic, no markup</span><span><span class="tag ctx">context</span> state handed down the tree</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How one press moves the deck</h2>
+    <pre class="mermaid">
+flowchart LR
+  URL["URL ?slide&point"] --> Deck["usePresentationDeck"]
+  Deck --> Play["usePlaybackState"]
+  Play --> Ctx["PlaybackContext"]
+  Ctx --> Scope["CueScope (per slide)"]
+  Scope --> Target["useCueTarget in a slide"]
+  Target -- "change by hand" --> GoTo["goToPoint"]
+  GoTo --> URL
+  Play -- "pace ends" --> Next["next()"]
+  Next --> URL
+    </pre>
+    <ol class="flow">
+      <li><strong>The URL is the source of truth.</strong> <code>usePresentationDeck</code> reads <code>?slide</code> and <code>?point</code>, clamps them, and writes every move back with <code>replace</code>.</li>
+      <li><strong>Playback follows the position.</strong> <code>usePlaybackState</code> notices a new Point, resets to its first Caption and bumps <code>cuesApplied</code>.</li>
+      <li><strong>The pace moves it on.</strong> <code>paceOf</code> picks reading time, the browser voice, or the film. When it ends, playback shows the next Caption or calls <code>next()</code>, the same function the arrow uses.</li>
+      <li><strong>Slides react through targets.</strong> Each slide calls <code>useCueTarget('name', set)</code>. When <code>cuesApplied</code> changes, the slide receives the value the current Point's cues give it.</li>
+      <li><strong>It works backwards too.</strong> Pass <code>value</code> to <code>useCueTarget</code>, and a change made by hand moves the deck to the Point that shows it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Where to make common changes</h2>
+    <div class="panel">
+      <table>
+        <thead><tr><th>You want to</th><th>Go to</th></tr></thead>
+        <tbody>
+          <tr><td>Edit what a slide says</td><td><code>slides/NN/content/speakerNotes.ts</code>. Each string is one Point.</td></tr>
+          <tr><td>Make a slide change on a line</td><td>Put a cue object between the lines, such as <code>{ set: 'mode', to: 'cloud' }</code>.</td></tr>
+          <tr><td>Add a new cue target</td><td>Augment <code>CueTargets</code> next to the component (<code>declare module '../../playback/cues'</code>), then call <code>useCueTarget</code>.</td></tr>
+          <tr><td>Change caption length or pace</td><td><code>playback/points.ts</code> (<code>chunkChars</code>, <code>readingMs</code>) and <code>playback/pace.ts</code>.</td></tr>
+          <tr><td>Change keys or swipe</td><td><code>hooks/useDeckKeys.ts</code>, <code>hooks/useSwipe.ts</code>. Space lives in <code>PresentationDeck.tsx</code>.</td></tr>
+          <tr><td>Change URL defaults</td><td><code>playback/switches.ts</code> (<code>switchesOf</code>) and <code>routes/approach.tsx</code>.</td></tr>
+          <tr><td>Add a slide</td><td>A new <code>slides/NN/index.tsx</code>, a new id in <code>SlideId</code> (<code>types.ts</code>), and an entry in <code>slides/index.ts</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this branch's last commits changed</h2>
+    <h3>Smells fixed</h3>
+    <p><code>PlaybackSwitches</code> moved to <code>playback/switches.ts</code>, ending an import cycle. <code>usePlaybackState</code> now delegates to <code>useFilmWait</code> and <code>useVoiceOnFirstPress</code>. The film wait is spelled <code>wait: 'film'</code>. New types: <code>SlideId</code> and <code>GuideStop</code>. Slides 07 and 08 share <code>useCuedMode</code>.</p>
+    <h3>Shared helpers</h3>
+    <p><code>#/lib/timers</code> (<code>createTimers</code>) replaces two hand-rolled timer lists. <code>bindHeightVariable</code> in <code>#/lib/observe-resize</code> replaces the copies in <code>Header</code> and <code>SlideNav</code>. <code>useNotebookRuleAlign</code> and <code>useDeckFit</code> now go through <code>observeResize</code>.</p>
+    <h3>Split responsibilities</h3>
+    <p><code>usePresentationDeck</code> keeps only the position. Input moved to <code>useDeckKeys</code> and <code>useSwipe</code>, and its return shape is unchanged.</p>
+    <h3>Comments removed</h3>
+    <p>Every comment in TS, TSX, JS, MJS and CSS files is gone. Lint and TypeScript directives remain. The reasoning they held is summarised here and in the commit messages.</p>
+  </section>
+
+  <section>
+    <h2>Check your understanding</h2>
+    <p>Try each one before opening it.</p>
+    <details>
+      <summary>Why does a click on slide 07's Cloud tab move the deck number?</summary>
+      <p><code>useCuedMode</code> passes <code>value: mode</code> to <code>useCueTarget</code>. A change by hand looks up the nearest Point whose cues set <code>mode</code> to that value, and calls <code>goToPoint</code>.</p>
+    </details>
+    <details>
+      <summary>Pause during the film, then the film ends. What does Play do?</summary>
+      <p><code>useFilmWait</code> recorded the end against the current <code>cuesApplied</code>. <code>endedWhilePaused()</code> returns true, so play moves on instead of restarting the film.</p>
+    </details>
+    <details>
+      <summary>Why can't the voice speak on a fresh link?</summary>
+      <p>Browsers allow speech only after the visitor's first press. Captions run on reading time until then, and <code>useVoiceOnFirstPress</code> re-reads the caption on screen at that press.</p>
+    </details>
+    <details>
+      <summary>Which single function do both the arrow key and the end of a caption call?</summary>
+      <p><code>next()</code> from <code>usePresentationDeck</code>. Playback never writes the URL any other way.</p>
+    </details>
+  </section>
+</main>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs'
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches
+  mermaid.initialize({ startOnLoad: true, theme: dark ? 'dark' : 'neutral' })
+</script>
+</body>
+</html>

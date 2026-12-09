@@ -1,0 +1,73 @@
+@layer components {
+  .deck-start[open] {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    background: transparent;
+    color: var(--sea-ink);
+  }
+
+  .deck-start::backdrop {
+    background: color-mix(in srgb, var(--bg-base) 55%, transparent);
+  }
+
+  /* Four equal bands: title, toggles, status line, Start. Rules between them stand in for padding. */
+  .deck-start-sheet {
+    display: grid;
+    grid-auto-rows: var(--spacing-control);
+    background: var(--bg-base) var(--paper-grain);
+    background-size: var(--paper-size);
+    box-shadow: 0 12px 32px #13185733;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+  }
+
+  .deck-start-sheet > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  .deck-start-sheet > * + * {
+    border-top: 1px solid var(--ink-faint);
+  }
+
+  .deck-start-sheet h2 {
+    font: inherit;
+  }
+
+  /* The dialog floats above the notebook, so its text is centred in its band, not shifted onto the ruled lines. */
+  .deck-start-sheet > :is(h2, p) {
+    top: 0;
+    line-height: 1.25;
+  }
+
+  .deck-start-toggles {
+    gap: 0.25rem;
+  }
+
+  .deck-start .mark-button {
+    width: var(--spacing-control);
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .deck-start-sheet > .deck-start-go {
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: 0;
+    background: var(--hl-bg);
+    color: var(--hl-text);
+    font: inherit;
+    cursor: pointer;
+  }
+}
