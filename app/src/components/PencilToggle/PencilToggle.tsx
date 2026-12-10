@@ -26,7 +26,7 @@ export default function PencilToggle() {
             </g>
           </g>
           <path className="pencil-stroke pencil-cross" d={STRIKE} pathLength="1" />
-          <path className="pencil-stroke pencil-trace" d="M9 23.5H17" pathLength="1" />
+          <path className="pencil-stroke pencil-trace" d="M3 23.5H17" pathLength="1" />
         </svg>
       </span>
     </button>
