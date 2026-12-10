@@ -18,6 +18,13 @@
   .pencil-trace {
     stroke-dashoffset: 0;
   }
+  .pencil-gap {
+    transition-duration: calc(var(--nav-toggle-duration) / 2);
+  }
+  .pencil-toggle[aria-pressed='false'] .pencil-gap {
+    /* Moves only while the tip is clear of the strike, so it never cuts the tip. */
+    transition-delay: calc(var(--nav-toggle-duration) / 2);
+  }
   .pencil-toggle[aria-pressed='false'] .pencil-body {
     transform: none;
   }

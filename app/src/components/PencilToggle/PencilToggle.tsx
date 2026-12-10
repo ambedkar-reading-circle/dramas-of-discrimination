@@ -16,7 +16,7 @@ export default function PencilToggle() {
           <defs>
             <mask id={maskId} maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
               <rect x="-6" y="-6" width="36" height="36" fill="white" stroke="none" />
-              <path className="pencil-stroke pencil-cross" d={STRIKE} stroke="black" strokeWidth="6" pathLength="1" />
+              <path className="pencil-stroke pencil-cross pencil-gap" d={STRIKE} stroke="black" strokeWidth="6" pathLength="1" />
             </mask>
           </defs>
           <g mask={`url(#${maskId})`}>

@@ -128,7 +128,9 @@
     color: var(--stage-red);
   }
   .nav-toggle {
-    --nav-toggle-motion: 550ms cubic-bezier(0.65, 0, 0.35, 1);
+    --nav-toggle-duration: 550ms;
+    --nav-toggle-easing: cubic-bezier(0.65, 0, 0.35, 1);
+    --nav-toggle-motion: var(--nav-toggle-duration) var(--nav-toggle-easing);
     width: 44px;
     height: 44px;
     display: grid;
