@@ -1,12 +1,15 @@
 import type { Slide } from '../../types'
-import { proposedKicker } from '../shared/content/proposed'
+import { proposedSeal, seekingSupport } from '../shared/content/proposalSlide'
 import { speakerNotes } from './content/speakerNotes'
-import { FacilitationGuideMockup } from './FacilitationGuideMockup'
+import { ProposalsSlideBody } from './ProposalsSlideBody'
 
 export const slide = {
   id: '06',
-  kicker: proposedKicker('A'),
-  heading: 'A guide for the room to run itself',
-  interactive: <FacilitationGuideMockup />,
+  kicker: `What comes next · ${seekingSupport}`,
+  heading: 'What we want to build, with your support',
+  body: <ProposalsSlideBody />,
+  layout: 'centered',
+  seal: proposedSeal('what we want to build next'),
+  proposal: 'overview',
   speakerNotes,
 } satisfies Slide

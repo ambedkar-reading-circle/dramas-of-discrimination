@@ -4,6 +4,12 @@ export const cardSpring = {
   damping: 24,
 } as const
 
+export const deckSpring = {
+  type: 'spring',
+  stiffness: 220,
+  damping: 28,
+} as const
+
 const lift = { y: -3, rotate: 0, transition: cardSpring }
 
 export function hoverLift(reduce: boolean) {

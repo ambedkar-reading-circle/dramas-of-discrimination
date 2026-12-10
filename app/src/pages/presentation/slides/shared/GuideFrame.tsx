@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import DodLogo from '#/components/DodLogo'
 import { TabletFrame } from '#/components/TabletVideoFrame'
-import { proposedLabel } from './content/proposed'
+import { proposedLabel } from './content/proposalSlide'
 import { GuideJourney } from './GuideJourney'
 import { TabletSwing } from './TabletSwing'
 import type { Mode } from './ModeControls'

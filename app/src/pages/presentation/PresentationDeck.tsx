@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { slides } from './slides'
+import { slidePositionOf, slides } from './slides'
 import MarkButton from '#/components/MarkButton'
 import { useFullscreen } from './hooks/useFullscreen'
+import { SlidePositionContext } from './hooks/useSlidePosition'
 import { deckPoints, usePresentationDeck } from './hooks/usePresentationDeck'
 import SlideNav from './components/SlideNav'
 import SlideStage from './components/SlideStage'
@@ -68,7 +69,9 @@ export default function PresentationDeck() {
         </p>
       </header>
 
-      <SlideStage slide={current} index={slide} total={total} />
+      <SlidePositionContext value={slidePositionOf}>
+        <SlideStage slide={current} index={slide} total={total} />
+      </SlidePositionContext>
 
       <SlideNav slides={slides} deck={position} onSelect={goTo} tools={<MarkButton label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} pressed={fullscreen} onClick={toggleFullscreen} mark={fullscreen ? <ExitFullscreenMark /> : <FullscreenMark />} />} />
 

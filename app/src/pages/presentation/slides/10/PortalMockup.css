@@ -276,6 +276,11 @@
     gap: 1.5rem;
   }
 
+  .portal-figures {
+    display: grid;
+    gap: 0.5rem;
+  }
+
   .portal-tiles {
     display: grid;
     grid-template-columns: 1fr 1fr;

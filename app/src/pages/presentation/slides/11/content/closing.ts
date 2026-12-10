@@ -33,7 +33,7 @@ export const ways: ReadonlyArray<ClosingWay> = [
   {
     numeral: 'III',
     verb: 'Give to it',
-    line: 'The guide, the Manifesto and the portal are open source. Give code, design, translation, a Community to pilot it, or funding.',
+    line: 'The guide, the Manifesto and the portal are not built yet. Help us build them in the open: code, design, translation, a Community to pilot them, or funding.',
     action: {
       kind: 'external',
       label: 'Build with us on GitHub',
