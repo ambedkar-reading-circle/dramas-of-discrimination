@@ -56,15 +56,16 @@ Styles live where they are used, with four rules applied in order:
    components, or referenced by central rules) → `styles/notebook.css` /
    `styles/shared.css`: `.site-shell`, `.page-wrap`, `.eyebrow`,
    `.step-number`, `.section-lede`, `.paper-tear*`, `.skip-link`,
-   `.printed-ink`, `.action-link*`, `.site-footer`, `.notebook-*`,
-   `.argument-band`, `.landing-page`, `.content-page`.
+   `.printed-ink`, `.action-link*`, `.nav-toggle*`, `.site-footer`,
+   `.notebook-*`, `.argument-band`, `.landing-page`, `.content-page`.
 3. **Single-component styles expressible as utilities** → Tailwind classes in
    the component's JSX.
 4. **Single-component styles not expressible as utilities** (root-state
    selectors such as `:root[data-theme] .circle`, complex pseudo-element and
    mask stacks, multi-layer background recipes, print/forced-colors overrides)
    → a co-located `ComponentName.css` imported by that component.
-   `components/ThemeToggle.css` is the current example.
+   `components/ThemeToggle/ThemeToggle.css` and
+   `components/PencilToggle/PencilToggle.css` are current examples.
 
 Never convert rule-2 classes to utilities: notebook.css's
 `:where(p, h1, …, .eyebrow, .step-number)` baseline selector treats them as the

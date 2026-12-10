@@ -1,47 +1,36 @@
 @layer components {
   .pencil-toggle {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--sea-ink);
-    cursor: pointer;
+    /* Past the dash's 1-unit length, so no round cap is left showing. */
+    --pencil-hidden: 1.2;
   }
-  .pencil-toggle:hover {
-    background: var(--link-bg-hover);
+  .pencil-stroke {
+    stroke-dasharray: 1 2;
+    transition: stroke-dashoffset var(--nav-toggle-motion);
   }
-  .pencil-toggle-window {
-    display: block;
-    width: 16px;
-    height: 16px;
-    overflow: hidden;
+  .pencil-body {
+    transform-origin: 12px 12px;
+    transform: rotate(-90deg);
+    transition: transform var(--nav-toggle-motion);
   }
-  .pencil-toggle-track {
-    display: flex;
-    width: 32px;
-    height: 16px;
-    transition: transform 550ms cubic-bezier(0.65, 0, 0.35, 1);
+  .pencil-cross {
+    stroke-dashoffset: var(--pencil-hidden);
   }
-  .pencil-toggle-track svg {
-    display: block;
-    flex: none;
+  .pencil-trace {
+    stroke-dashoffset: 0;
   }
-  .pencil-toggle[aria-pressed='false'] .pencil-toggle-track {
-    transform: translateX(-16px);
+  .pencil-toggle[aria-pressed='false'] .pencil-body {
+    transform: none;
+  }
+  .pencil-toggle[aria-pressed='false'] .pencil-cross {
+    stroke-dashoffset: 0;
+  }
+  .pencil-toggle[aria-pressed='false'] .pencil-trace {
+    stroke-dashoffset: var(--pencil-hidden);
   }
   @media (prefers-reduced-motion: reduce) {
-    .pencil-toggle-track {
+    .pencil-stroke,
+    .pencil-body {
       transition: none;
     }
-  }
-}
-
-@media (forced-colors: active) {
-  .pencil-toggle:not(:focus-visible) {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
   }
 }

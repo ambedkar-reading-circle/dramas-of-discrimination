@@ -1,26 +1,4 @@
 @layer components {
-  .theme-toggle {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--sea-ink);
-    font: inherit;
-    cursor: pointer;
-  }
-  .theme-toggle:hover {
-    background: var(--link-bg-hover);
-  }
-  .theme-toggle-eclipse {
-    display: block;
-    width: 26px;
-    height: 26px;
-    padding: 4px;
-    border-radius: 50%;
-  }
   .theme-toggle-window {
     display: block;
     position: relative;
@@ -53,7 +31,7 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    transition: transform 550ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform var(--nav-toggle-motion);
   }
   :root[data-theme='dark'] .theme-toggle-circle-blue {
     transform: translateX(-4px);
@@ -88,12 +66,5 @@
         270deg,
       white 270deg 360deg
     );
-  }
-}
-
-@media (forced-colors: active) {
-  .theme-toggle:not(:focus-visible) {
-    outline: 1px solid ButtonText;
-    outline-offset: -1px;
   }
 }
