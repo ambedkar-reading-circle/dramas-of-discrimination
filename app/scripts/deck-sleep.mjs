@@ -62,7 +62,6 @@ try {
   assert.equal(early.requests, 0, 'nothing plays while the start dialog asks')
   assert.equal(early.spoken.length, 0, 'nothing is read aloud while the start dialog asks')
   assert.match(new URL(page.url()).search, /play=true/, 'asking leaves the play switch in the link')
-  // Space on the focused Start button would rightly start; press it on a toggle instead, twice to leave it as it was.
   await start.getByRole('button', { name: 'Captions', exact: true }).focus()
   await page.keyboard.press('Space')
   await page.keyboard.press('Space')

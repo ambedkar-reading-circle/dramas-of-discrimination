@@ -1,6 +1,5 @@
 import type { DeckSearch, SlidePosition } from './types'
 
-/** The props that make a router link open a deck slide at its first point, keeping the rest of the search, without adding history. */
 export function deckLinkProps(slide: SlidePosition) {
   return {
     to: '/approach',

@@ -3,7 +3,6 @@ export const proposalsLede =
 
 export const proposalLinkLabel = 'See the mockup'
 
-/** A proposal card's accessible name: its tag and name, then where the link goes. */
 export const proposalCardLabel = (tag: string, name: string) => `${tag}, ${name}: ${proposalLinkLabel.toLowerCase()}`
 
 export const proposalsAsk = {

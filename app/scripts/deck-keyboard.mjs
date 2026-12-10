@@ -35,7 +35,6 @@ try {
     await page.locator('.slide-stage').waitFor()
     await page.waitForTimeout(300)
   }
-  // Find a slide by its heading, so adding a slide does not move this test's target.
   const slideHeaded = async (heading) => {
     for (let slide = 1; ; slide++) {
       await page.goto(`${base}/approach?slide=${slide}&point=1&play=false&voice=false`)

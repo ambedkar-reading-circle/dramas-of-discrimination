@@ -6,9 +6,7 @@ export type Proposal = Readonly<{
   letter: ProposalLetter
   icon: ProposalIcon
   name: string
-  /** What the proposal would make possible, on its card in the overview. */
   line: string
-  /** The proposal's slide heading after "Proposed:", and the title around its seal. */
   title: string
 }>
 
@@ -43,7 +41,6 @@ export const proposals: ReadonlyArray<Proposal> = [
   },
 ]
 
-/** How a proposal is named by its letter, on its card and in its slide's kicker. */
 export const proposalTag = (letter: ProposalLetter) => `Proposal ${letter}`
 
 export function proposalByLetter(letter: ProposalLetter): Proposal {

@@ -25,10 +25,6 @@ export const slides: ReadonlyArray<Slide> = [
   slide11,
 ]
 
-/**
- * The deck position, from 1, of the slide showing a proposal, or of the proposals overview.
- * Slides reach this through useSlidePositionOf, never by importing it: this module imports every slide.
- */
 export function slidePositionOf(proposal: ProposalRef): SlidePosition {
   const index = slides.findIndex((slide) => slide.proposal === proposal)
   if (index < 0) throw new Error(`No slide shows proposal ${proposal}`)

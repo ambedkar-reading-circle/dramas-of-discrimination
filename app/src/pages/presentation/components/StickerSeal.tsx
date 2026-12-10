@@ -8,10 +8,6 @@ import { deckLinkProps } from '../deckLink'
 import { useSlidePositionOf } from '../hooks/useSlidePosition'
 import type { Seal, SlidePosition } from '../types'
 
-/*
- * The seal is drawn in a 200 × 200 viewBox, so every length below is in viewBox units and scales with the seal.
- * From the outside in: the crimped edge, a padded border ring, the text band, and an inner ring.
- */
 const center = 100
 const crimps = 21
 const edgeRadius = 93
@@ -25,11 +21,9 @@ const titleSpan = 360 - leadSpan - 2 * gapSpan
 const maxFontSize = 15
 const chakraSize = 30
 
-/** How far the seal sits turned, in degrees, wherever it is placed. */
 const sealTilt = -12
 const sealSpring = { type: 'spring', stiffness: 220, damping: 18, delay: 0.15 } as const
 
-/** The Ashoka Chakra icon in /ashoka-chakra.svg: a symbol with no fill of its own, so it takes the seal's ink. */
 const chakraHref = '/ashoka-chakra.svg#chakra'
 
 const capHeight = 0.7
@@ -48,12 +42,10 @@ function crimpedEdge(): string {
 
 const edge = crimpedEdge()
 
-/** A full circle from the bottom, clockwise: its midpoint is the top, and text along it sits outside the line. */
 function topCircle(radius: number) {
   return `M${center},${center + radius} a${radius},${radius} 0 1,1 0,${-2 * radius} a${radius},${radius} 0 1,1 0,${2 * radius}`
 }
 
-/** A full circle from the top, counter-clockwise: its midpoint is the bottom, and text along it reads upright inside the line. */
 function bottomCircle(radius: number) {
   return `M${center},${center - radius} a${radius},${radius} 0 1,0 0,${2 * radius} a${radius},${radius} 0 1,0 0,${-2 * radius}`
 }
@@ -102,7 +94,6 @@ const sealLinkLabel = (slide: SlidePosition) => `Back to all proposals, slide ${
 
 type MarkMotion = Pick<HTMLMotionProps<'span'>, 'initial' | 'animate' | 'transition' | 'style'>
 
-/** The seal as placed on the page: a plain mark, or, when it links to a proposal, a link to that slide that lifts and straightens on hover like the deck's cards. */
 function SealMark({ seal, className, motionProps }: { seal: Seal; className: string; motionProps: MarkMotion }) {
   const reduce = usePrefersReducedMotion()
   const slidePositionOf = useSlidePositionOf()
@@ -128,7 +119,6 @@ function SealMark({ seal, className, motionProps }: { seal: Seal; className: str
   )
 }
 
-/** A sticker slide's heading: read in full by assistive tech, and shown as the seal above the tablet on narrow screens. */
 export function StickerHeading({ text, seal }: { text: string; seal: Seal }) {
   return (
     <>
@@ -138,7 +128,6 @@ export function StickerHeading({ text, seal }: { text: string; seal: Seal }) {
   )
 }
 
-/** The seal pinned in the stage's left margin, outside the scaled slide, on wider screens. */
 export function MarginSeal({ seal }: { seal: Seal }) {
   const reduce = usePrefersReducedMotion()
   return (

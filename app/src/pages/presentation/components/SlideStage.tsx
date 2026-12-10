@@ -15,7 +15,6 @@ import { CueScope } from '../playback/targets'
 import { slideLabel } from '../slideLabel'
 import type { Slide } from '../types'
 
-/** How a slide wears its seal: standing in for the heading (stickered), beside it (sealed), or not at all. */
 type SealPlacement = 'stickered' | 'sealed' | 'none'
 
 function sealPlacement(slide: Slide): SealPlacement {
@@ -23,7 +22,6 @@ function sealPlacement(slide: Slide): SealPlacement {
   return slide.seal.sticker ? 'stickered' : 'sealed'
 }
 
-/** The slide's classes: its layout, and its seal placement. */
 function slideClass(slide: Slide, placement: SealPlacement): string {
   const seal = placement === 'none' ? '' : ` slide--${placement}`
   return `slide slide--${slide.layout ?? 'default'}${seal}`

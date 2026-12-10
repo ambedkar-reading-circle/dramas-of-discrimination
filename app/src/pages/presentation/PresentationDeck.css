@@ -176,7 +176,6 @@
     --sticker-tablet: calc(var(--guide-width) + 2 * var(--guide-frame-padding));
   }
 
-  /* Keep the tablet clear of the margin seal: reserve only the part of the seal's width the stage's own margin lacks. */
   .slide--stickered {
     padding-inline-start: clamp(0rem, 2 * var(--sticker-reserve) + var(--sticker-tablet) - 100cqi, var(--sticker-reserve));
   }
@@ -447,7 +446,6 @@
     padding-inline-start: 0;
   }
 
-  /* The margin seal is hidden here, so the heading needs no room kept beside it. */
   .slide--sealed > .slide-heading {
     max-width: 26ch;
   }
