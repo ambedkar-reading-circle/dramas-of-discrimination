@@ -1,10 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import NotebookSurface from '#/components/NotebookSurface'
 import PresentationDeck from '#/pages/presentation'
-import type { PlaybackSwitches } from '#/pages/presentation/playback/switches'
+import type { DeckSearch } from '#/pages/presentation/types'
 
 export const Route = createFileRoute('/approach')({
-  validateSearch: (search: Record<string, unknown>): { slide: number; point?: number } & Partial<PlaybackSwitches> => {
+  validateSearch: (search: Record<string, unknown>): DeckSearch => {
     const play = onOff(search.play)
     const voice = onOff(search.voice)
     return {

@@ -12,7 +12,7 @@
     display: grid;
     gap: 0.375rem;
     width: 100%;
-    max-width: 66rem;
+    max-width: var(--guide-width);
     margin-inline: auto;
     padding: 0.375rem;
     border-radius: 0.375rem;
@@ -29,10 +29,10 @@
   }
 
   .fac-tablet {
-    --tablet-frame-padding: 0.3rem;
+    --tablet-frame-padding: var(--guide-frame-padding);
     --tablet-frame-radius: clamp(0.75rem, 1.6vw, 1.25rem);
     width: 100%;
-    max-width: calc(66rem + 2 * var(--tablet-frame-padding));
+    max-width: calc(var(--guide-width) + 2 * var(--tablet-frame-padding));
     margin-inline: auto;
   }
 

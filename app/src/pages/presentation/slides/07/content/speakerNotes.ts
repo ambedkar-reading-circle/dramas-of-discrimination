@@ -1,18 +1,21 @@
 import { cuesOf } from '../../../playback/cues'
 import type { SpeakerNote } from '../../../types'
 
-const mode = cuesOf('mode')
+const guide = cuesOf('guide')
 
 export const speakerNotes: ReadonlyArray<SpeakerNote> = [
-  mode('local'),
-  'The guide we are building will run in two modes. 1. Local and 2. Cloud. Both run the same facilitation guide. What changes is where the data lives, and that is for the Community to decide.',
-  'Local mode is about data sovereignty. The guide is only a shell: it runs in one browser on the room’s shared screen, with no account, and the Group’s worksheets never leave that device.',
-  'What a Group writes down is often discrimination its members have lived. In Local mode, none of it leaves the room unless the Community carries it out.',
-  'On screen, one cursor fills the Actor map. The room talks it through, and one person writes it down.',
-  'When the worksheets are done, Local mode turns them into a prompt the Community can take to an LLM of its own choosing. The platform never sees it.',
-  mode('cloud'),
-  'Cloud mode is the opt-in. The Community chooses to share its data with the platform, and through it with other Communities working through the same questions.',
-  'In return it gets a live, shared platform. A Facilitator registers the Community and hands each Group a Join code. Every Community keeps its own space.',
-  'On screen, every Member writes into the same sheet from their own device, at the same time, each under their own name.',
-  'There is no single scribe. In a truly participatory spirit, everyone charts the course together.',
+  'Proposal A is a facilitation guide. It does not exist yet. We are designing it, and we need support to build it.',
+  'Today the Workshop runs without any software. It needs a trained Facilitator in the room. Usually that means someone from outside is brought into the Community, or someone inside has to be trained first.',
+  'We propose to put that facilitation on screen: a facilitation guide that a Community would open on a shared screen, and that would walk the room through the whole Workshop.',
+  'With it, a Community could facilitate itself. Anyone could offer to guide the room, and if no one does, the room could run the Workshop together from the screen.',
+  'That would make the Workshop more participatory, more independent, and safer, on the Community’s own terms: no outsider would need to be let in for it to happen.',
+  guide({ act: 1, step: 0 }),
+  'In this mockup, the whole journey runs across the top: the five acts, sized by their length, with a segment for every step. Everyone would see where the room is, what came before, and what comes next.',
+  'Below it, the act the room is in would open as a sheet. Each step gives its instruction, with the question to put to the room at the foot, and the manual pages and worksheets to print pinned above.',
+  guide({ act: 1, step: 1 }),
+  'Beside the steps would sit a recorded example from a past Workshop, with audio-visual instructions and captions in the room’s language. As the room moves to the next step, the example would move with it, so people learn each activity just when they need it.',
+  guide({ act: 1, step: 2 }),
+  'The guide would hold the room together without directing it. Each activity is timed, and the guide would help the room keep to that timing. It would never rush anyone on: the room presses We’re ready when it is ready to move.',
+  guide({ act: 2, step: 0 }),
+  'Then the next act would open as a fresh sheet, with the journey above keeping the whole Workshop in view. The room could go back, or linger, whenever it wants.',
 ]

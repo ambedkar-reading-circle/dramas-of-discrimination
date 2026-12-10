@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
+import { proposedHeading } from '../src/pages/presentation/slides/shared/content/proposalSlide.ts'
 
 const server = await createServer({
   mode: 'test',
@@ -34,6 +35,16 @@ try {
     await page.locator('.slide-stage').waitFor()
     await page.waitForTimeout(300)
   }
+  // Find a slide by its heading, so adding a slide does not move this test's target.
+  const slideHeaded = async (heading) => {
+    for (let slide = 1; ; slide++) {
+      await page.goto(`${base}/approach?slide=${slide}&point=1&play=false&voice=false`)
+      const label = await page.locator('.slide-stage').getAttribute('aria-label')
+      if (label.endsWith(`: ${heading}`)) return slide
+      const [, total] = label.match(/ of (\d+):/)
+      assert.ok(slide < Number(total), `no slide is headed "${heading}"`)
+    }
+  }
   const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName)
 
   await open(1)
@@ -52,7 +63,8 @@ try {
   await page.keyboard.press('Shift+N')
   assert.equal(await waitMove('2.1'), '3.1', 'Shift+N jumps to the next slide')
 
-  await open(9)
+  const portal = await slideHeaded(proposedHeading('D'))
+  await open(portal)
   const search = page.locator('input[type="search"]')
   if (await search.count()) {
     await search.click()
@@ -62,9 +74,9 @@ try {
     await page.keyboard.press('End')
     await page.waitForTimeout(200)
     assert.equal(await search.inputValue(), 'np', 'typed letters reach the field')
-    assert.equal(at(), '9.1', 'typing in the field does not move the deck')
+    assert.equal(at(), `${portal}.1`, 'typing in the field does not move the deck')
   } else {
-    console.log('skip: slide 9 shows no search at its first point')
+    console.log(`skip: slide ${portal} shows no search at its first point`)
   }
 
   await open(1)

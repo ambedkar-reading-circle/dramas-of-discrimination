@@ -1,19 +1,33 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { deckSpring as spring } from '#/lib/card-motion'
 import { observeResize } from '#/lib/observe-resize'
 import { useLatest } from '#/lib/use-latest'
 import { usePrefersReducedMotion } from '#/lib/use-media-query'
 import { SlideDirectionContext } from '../hooks/useSlideDirection'
 import { SlideStageHostContext } from '../hooks/useSlideStageHost'
 import SlideAssetPlaceholder from './SlideAssetPlaceholder'
+import { MarginSeal, StickerHeading } from './StickerSeal'
 import { controlSelector, pressedOn, typingSelector } from '../keyTargets'
 import { usePlayback } from '../playback/playback'
 import { CueScope } from '../playback/targets'
 import { slideLabel } from '../slideLabel'
 import type { Slide } from '../types'
 
-const spring = { type: 'spring' as const, stiffness: 220, damping: 28 }
+/** How a slide wears its seal: standing in for the heading (stickered), beside it (sealed), or not at all. */
+type SealPlacement = 'stickered' | 'sealed' | 'none'
+
+function sealPlacement(slide: Slide): SealPlacement {
+  if (!slide.seal) return 'none'
+  return slide.seal.sticker ? 'stickered' : 'sealed'
+}
+
+/** The slide's classes: its layout, and its seal placement. */
+function slideClass(slide: Slide, placement: SealPlacement): string {
+  const seal = placement === 'none' ? '' : ` slide--${placement}`
+  return `slide slide--${slide.layout ?? 'default'}${seal}`
+}
 
 interface SlideStageProps {
   slide: Slide
@@ -98,6 +112,8 @@ export default function SlideStage({ slide, index, total }: SlideStageProps) {
         }
 
   const ownsHeading = slide.ownsHeading === true
+  const seal = slide.seal
+  const placement = sealPlacement(slide)
 
   const playback = usePlayback()
   const playing = playback?.playing === true
@@ -119,10 +135,10 @@ export default function SlideStage({ slide, index, total }: SlideStageProps) {
             <AnimatePresence initial={false} custom={direction}>
               <motion.div key={slide.id} className={`slide-frame${scale < 1 ? ' slide-frame--scaled' : ''}`} custom={direction} variants={variants} initial="enter" animate="center" exit="exit" transition={reducedMotion ? { duration: 0 } : spring}>
                 <CueScope slideId={slide.id}>
-                <div ref={fit} className={`slide slide--${slide.layout ?? 'default'}`} style={scale < 1 ? { transform: `scale(${scale})`, transformOrigin: 'top center' } : undefined}>
+                <div ref={fit} className={slideClass(slide, placement)} style={scale < 1 ? { transform: `scale(${scale})`, transformOrigin: 'top center' } : undefined}>
                   {!ownsHeading && (
-                    <h2 ref={heading} className="slide-heading" tabIndex={-1}>
-                      {slide.heading}
+                    <h2 ref={heading} className={placement === 'stickered' ? 'slide-heading slide-heading--sticker' : 'slide-heading'} tabIndex={-1}>
+                      {placement === 'stickered' && seal ? <StickerHeading text={slide.heading} seal={seal} /> : slide.heading}
                     </h2>
                   )}
                   {slide.body != null && <div className="slide-body">{slide.body}</div>}
@@ -137,6 +153,7 @@ export default function SlideStage({ slide, index, total }: SlideStageProps) {
           </SlideDirectionContext>
         </SlideStageHostContext>
       </div>
+      {seal && <MarginSeal key={slide.id} seal={seal} />}
       <div ref={setHost} className="slide-stage-overlay" />
     </div>
   )

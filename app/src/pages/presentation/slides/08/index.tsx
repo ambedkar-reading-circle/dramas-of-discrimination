@@ -1,12 +1,11 @@
 import type { Slide } from '../../types'
-import { proposedKicker } from '../shared/content/proposed'
+import { proposedSlide } from '../shared/content/proposalSlide'
 import { speakerNotes } from './content/speakerNotes'
-import { ManifestoMockup } from './ManifestoMockup'
+import { ModesMockup } from './ModesMockup'
 
 export const slide = {
   id: '08',
-  kicker: proposedKicker('C'),
-  heading: 'The Manifesto of Inclusion',
-  interactive: <ManifestoMockup />,
+  ...proposedSlide('B'),
+  interactive: <ModesMockup />,
   speakerNotes,
 } satisfies Slide

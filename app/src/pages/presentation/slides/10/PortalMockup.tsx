@@ -22,6 +22,9 @@ const views: ReadonlyArray<{ value: View; label: string }> = [
 
 const count = new Intl.NumberFormat('en-IN')
 
+const percent = (share: number) => Math.round(share * 100)
+const manifestosWith = (id: RuleId) => Math.round(collection.shares[id] * collection.manifestos)
+
 export function PortalMockup() {
   const [view, setView] = useState<View>('explore')
   useCueTarget('portal', setView, { value: view })
@@ -39,7 +42,7 @@ export function PortalMockup() {
       bar={
         <span className="modes-chip" data-mode="cloud">
           <span className="modes-chip-dot" aria-hidden="true" />
-          {count.format(collection.manifestos)} Manifestos · {collection.cities} cities
+          Sample data · {count.format(collection.manifestos)} Manifestos · {collection.cities} cities
         </span>
       }
     >
@@ -98,7 +101,7 @@ function Explore() {
       <div className="portal-browse">
         <div className="portal-list">
           <p className="fac-label" aria-live="polite">
-            {shown.length === 0 ? 'No Manifesto matches' : `Showing ${shown.length} of ${count.format(collection.manifestos)}`}
+            {shown.length === 0 ? 'No Manifesto matches' : `Showing ${shown.length} sample Manifestos`}
           </p>
           <ul className="portal-cards">
             {shown.map((item) => (
@@ -125,6 +128,7 @@ function Reader({ manifesto }: { manifesto: PortalManifesto }) {
   return (
     <section className="portal-reader" aria-label={`Manifesto of Inclusion: ${manifesto.community}, ${manifesto.place}`}>
       <motion.div key={manifesto.id} className="portal-reader-page" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        <p className="fac-label">Sample Manifesto</p>
         <h3 className="portal-reader-title">Manifesto of Inclusion</h3>
         <p className="portal-reader-by">
           {manifesto.community}, {manifesto.place}
@@ -156,14 +160,17 @@ function CommonGround() {
 
   return (
     <div className="portal-common">
-      <dl className="portal-tiles">
-        {tiles.map((tile) => (
-          <div key={tile.label} className="portal-tile">
-            <dt className="fac-label">{tile.label}</dt>
-            <dd>{tile.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="portal-figures">
+        <dl className="portal-tiles">
+          {tiles.map((tile) => (
+            <div key={tile.label} className="portal-tile">
+              <dt className="fac-label">{tile.label}</dt>
+              <dd>{tile.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="portal-sub">Illustrative figures, to show what a collection this size could reveal.</p>
+      </div>
 
       <section className="portal-rules" aria-label="Rules Communities share">
         <div>
@@ -172,11 +179,11 @@ function CommonGround() {
         </div>
         <ol className="portal-bars">
           {ranked.map((id, index) => (
-            <li key={id} title={`${sharedRules[id]}: ${count.format(Math.round(collection.shares[id] * collection.manifestos))} of ${count.format(collection.manifestos)} Manifestos`}>
+            <li key={id} title={`${sharedRules[id]}: ${count.format(manifestosWith(id))} of ${count.format(collection.manifestos)} Manifestos`}>
               <span className="portal-bar-label">{sharedRules[id]}</span>
-              <span className="portal-bar-value">{Math.round(collection.shares[id] * 100)}%</span>
+              <span className="portal-bar-value">{percent(collection.shares[id])}%</span>
               <span className="portal-bar-track">
-                <motion.span className="portal-bar-fill" initial={{ width: 0 }} animate={{ width: `${collection.shares[id] * 100}%` }} transition={{ delay: index * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
+                <motion.span className="portal-bar-fill" initial={{ width: 0 }} animate={{ width: `${percent(collection.shares[id])}%` }} transition={{ delay: index * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
               </span>
             </li>
           ))}

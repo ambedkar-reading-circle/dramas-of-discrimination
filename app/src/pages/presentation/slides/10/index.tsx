@@ -1,12 +1,11 @@
 import type { Slide } from '../../types'
+import { proposedSlide } from '../shared/content/proposalSlide'
 import { speakerNotes } from './content/speakerNotes'
-import { ClosingSlideBody } from './ClosingSlideBody'
+import { PortalMockup } from './PortalMockup'
 
 export const slide = {
   id: '10',
-  kicker: 'Thank you · Over to you',
-  heading: 'Adapt it. Enact it. Give to it.',
-  body: <ClosingSlideBody />,
-  layout: 'centered',
+  ...proposedSlide('D'),
+  interactive: <PortalMockup />,
   speakerNotes,
 } satisfies Slide
