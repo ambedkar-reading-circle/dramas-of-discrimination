@@ -447,6 +447,11 @@
     padding-inline-start: 0;
   }
 
+  /* The margin seal is hidden here, so the heading needs no room kept beside it. */
+  .slide--sealed > .slide-heading {
+    max-width: 26ch;
+  }
+
   .slide-heading--sticker {
     position: relative;
   }
