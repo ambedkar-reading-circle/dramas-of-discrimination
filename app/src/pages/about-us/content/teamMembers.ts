@@ -20,7 +20,7 @@ const members: ReadonlyArray<TeamMember> = [
       'Engineer; convenor at ARC; built the DoD open-source web platform; facilitates workshops.',
     links: [
       { label: 'Website', href: 'https://sumitsute.com' },
-      { label: 'GitHub', href: 'https://github.com/sutesumit' },
+      { label: 'GitHub', href: 'https://github.com/sumitsute' },
     ],
   },
   {
